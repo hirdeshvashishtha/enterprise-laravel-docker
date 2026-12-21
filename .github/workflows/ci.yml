@@ -12,7 +12,7 @@ jobs:
       DB_PASSWORD: ci-local-password
       DB_ROOT_PASSWORD: ci-local-root-password
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Validate Compose configuration
         run: docker compose config --quiet
       - name: Build PHP image
