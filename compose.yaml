@@ -41,7 +41,7 @@ services:
       timeout: 5s
       retries: 30
   redis:
-    image: redis:7-alpine
+    image: redis:8-alpine
     volumes:
       - redis-data:/data
 
