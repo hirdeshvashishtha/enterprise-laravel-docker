@@ -1,0 +1,21 @@
+name: Docker template checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      DB_PASSWORD: ci-local-password
+      DB_ROOT_PASSWORD: ci-local-root-password
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Compose configuration
+        run: docker compose config --quiet
+      - name: Build PHP image
+        run: docker compose build app
+      - name: Verify PHP extensions
+        run: docker run --rm --entrypoint php $(docker compose images -q app) -m
