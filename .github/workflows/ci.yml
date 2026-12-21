@@ -18,4 +18,4 @@ jobs:
       - name: Build PHP image
         run: docker compose build app
       - name: Verify PHP extensions
-        run: docker run --rm --entrypoint php $(docker compose images -q app) -m
+        run: docker compose run --rm --no-deps app php -m
